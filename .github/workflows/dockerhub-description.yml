@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - master
+      - tmp-ci-run
     paths:
       - README.md
       - .github/workflows/dockerhub-description.yml
@@ -13,7 +14,6 @@ permissions:
 jobs:
   dockerHubDescription:
     runs-on: ubuntu-latest
-    if: github.repository == 'jeessy2/ddns-go'
     steps:
     - name: Checkout
       uses: actions/checkout@v7
@@ -21,6 +21,7 @@ jobs:
         persist-credentials: false
 
     - name: Docker Hub Description
+      if: false
       uses: peter-evans/dockerhub-description@v5
       with:
         username: ${{ secrets.DOCKER_USERNAME }}
